@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Para Sara</title>
+  <meta name="description" content="Um cartão de aniversário para Sara, com amor, fé e gratidão.">
+  <meta name="theme-color" content="#1a0b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap">
+  <style>
+:root {
+  --font-script: "Great Vibes", cursive;
+  --font-serif: "Cormorant Garamond", "Palatino Linotype", serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
+  --color-pearl: #fbf7ff;
+  --color-lilac: #f4eafb;
+  --color-lavender: #ddc8f3;
+  --color-violet: #6d4e9c;
+  --color-deep: #3b215f;
+  --color-ink: #2a1840;
+  --color-gold: #d4af37;
+  --color-gold-deep: #8a6a1e;
+  --color-muted: #6d5a82;
+  --color-foam: #fffafd;
+  --color-night: #12081f;
+  --color-royal: #1a0b2e;
+  --color-violet-deep: #2a1450;
+  --radius-card: 1.25rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden]:where(:not([hidden="until-found"])) { display: none !important; }
+
+button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  background: var(--color-royal);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* —— Céu cinematográfico —— */
+.sky {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, #4a2a7a 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgb(212 175 55 / 0.12), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgb(109 78 156 / 0.22), transparent 50%),
+    linear-gradient(180deg, #1a0b2e 0%, #2a1450 28%, #3d2468 55%, #5a3a88 78%, #c9b0e0 100%);
+}
+
+.sky::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.9;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%, rgb(255 255 255 / 0.95), transparent),
+    radial-gradient(1.2px 1.2px at 18% 28%, rgb(212 175 55 / 0.85), transparent),
+    radial-gradient(1.6px 1.6px at 32% 8%, rgb(255 255 255 / 0.9), transparent),
+    radial-gradient(1.1px 1.1px at 48% 22%, rgb(255 255 255 / 0.75), transparent),
+    radial-gradient(1.4px 1.4px at 62% 15%, rgb(212 175 55 / 0.7), transparent),
+    radial-gradient(1.2px 1.2px at 78% 30%, rgb(255 255 255 / 0.85), transparent),
+    radial-gradient(1.5px 1.5px at 88% 12%, rgb(255 255 255 / 0.9), transparent),
+    radial-gradient(1px 1px at 12% 48%, rgb(212 175 55 / 0.65), transparent),
+    radial-gradient(1.3px 1.3px at 28% 62%, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1.1px 1.1px at 55% 55%, rgb(255 255 255 / 0.8), transparent),
+    radial-gradient(1.4px 1.4px at 72% 68%, rgb(212 175 55 / 0.6), transparent),
+    radial-gradient(1.2px 1.2px at 92% 48%, rgb(255 255 255 / 0.85), transparent),
+    radial-gradient(1px 1px at 40% 78%, rgb(255 255 255 / 0.65), transparent),
+    radial-gradient(1.3px 1.3px at 65% 88%, rgb(212 175 55 / 0.55), transparent),
+    radial-gradient(1.1px 1.1px at 15% 85%, rgb(255 255 255 / 0.7), transparent);
+  animation: twinkle 5.5s ease-in-out infinite;
+}
+
+/* Raios de vitral dourados */
+.sky::after {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(185deg, transparent 0%, transparent 18%, rgb(212 175 55 / 0.04) 28%, transparent 38%),
+    linear-gradient(172deg, transparent 0%, transparent 12%, rgb(255 236 186 / 0.06) 22%, transparent 35%),
+    linear-gradient(198deg, transparent 0%, transparent 20%, rgb(212 175 55 / 0.035) 32%, transparent 45%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  animation: godrays 12s ease-in-out infinite alternate;
+}
+
+.petals {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* —— Tela da caixa —— */
+.gift-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.25rem 2rem;
+  text-align: center;
+  transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.gift-screen.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gift-kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  text-shadow: 0 0 12px rgb(212 175 55 / 0.4);
+}
+
+.gift-title {
+  margin: 0;
+  max-width: 18rem;
+  font-family: var(--font-script);
+  font-size: clamp(2.15rem, 8.5vw, 3.15rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-pearl);
+  text-shadow: 0 4px 24px rgb(0 0 0 / 0.35);
+}
+
+.gift-hit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: scale 150ms ease-out;
+}
+
+.gift-hit:active:not(:disabled) { scale: 0.96; }
+.gift-hit:disabled { cursor: default; }
+
+.present-wrap {
+  display: block;
+  width: 220px;
+  height: 220px;
+  margin-top: 0.5rem;
+  perspective: 900px;
+}
+
+.present {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: center bottom;
+  animation: invite 2.8s ease-in-out infinite;
+}
+
+.present.is-opening { animation: none; }
+
+.aura {
+  display: block;
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 180px;
+  height: 160px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgb(255 236 186 / 0.95) 0%, rgb(212 175 55 / 0.4) 38%, transparent 70%);
+  opacity: 0;
+  filter: blur(2px);
+  pointer-events: none;
+  transition: opacity 500ms ease 200ms;
+}
+
+.present.is-opening .aura { opacity: 1; }
+
+.lid {
+  display: block;
+  position: absolute;
+  top: 48px;
+  left: 12px;
+  right: 12px;
+  z-index: 3;
+  height: 44px;
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  transition: transform 950ms cubic-bezier(0.16, 0.84, 0.28, 1);
+}
+
+.present.is-opening .lid {
+  transform: translateY(-28px) rotateX(-108deg);
+}
+
+.lid-top {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border: 2px solid #e8c96a;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, #b892e0 0%, #b892e0 40%, #f0d878 40%, #f8e7ad 50%, #e4c86a 60%, #b892e0 60%, #b892e0 100%),
+    linear-gradient(180deg, #e2c8f8 0%, #9b6fd4 55%, #7a4fb8 100%);
+  background-blend-mode: normal;
+  box-shadow:
+    0 12px 0 #5a3a90,
+    0 16px 24px rgb(0 0 0 / 0.35),
+    inset 0 2px 0 rgb(255 255 255 / 0.45);
+}
+
+.bow {
+  display: block;
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  z-index: 4;
+  width: 96px;
+  height: 54px;
+  transform: translateX(-50%);
+}
+
+.loop {
+  display: block;
+  position: absolute;
+  top: 6px;
+  width: 38px;
+  height: 30px;
+  border: 5px solid #f0d878;
+  border-bottom-color: #b8923e;
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 40% 38%, #fff2b8, #d4af37 55%, #a07d2c);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+}
+
+.loop-l { left: 4px; transform: rotate(-18deg); }
+.loop-r { right: 4px; transform: rotate(18deg); }
+
+.knot {
+  display: block;
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 18px;
+  height: 16px;
+  transform: translateX(-50%);
+  border-radius: 42%;
+  background: radial-gradient(circle at 40% 40%, #fff0b0, #d4af37 50%, #a8842a);
+  box-shadow: 0 0 0 1px rgb(120 86 20 / 0.4), 0 2px 4px rgb(0 0 0 / 0.25);
+}
+
+.tail {
+  display: block;
+  position: absolute;
+  top: 30px;
+  width: 11px;
+  height: 24px;
+  background: linear-gradient(180deg, #f0d878, #b8923e);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+}
+
+.tail-l { left: 28px; transform: rotate(16deg); }
+.tail-r { right: 28px; transform: rotate(-16deg); }
+
+.base {
+  display: block;
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 10px;
+  z-index: 1;
+  height: 120px;
+  overflow: hidden;
+  border: 2px solid #e8c96a;
+  border-radius: 4px 4px 14px 14px;
+  background:
+    linear-gradient(90deg, transparent 0 40%, #f0d878 40%, #f8e7ad 50%, #d4af37 60%, transparent 60%),
+    linear-gradient(180deg, #c9a0e8 0%, #9b6fd4 35%, #6b3fa0 100%);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.35),
+    inset 0 -20px 28px rgb(30 10 50 / 0.35),
+    0 20px 40px rgb(0 0 0 / 0.4),
+    0 0 0 1px rgb(212 175 55 / 0.3);
+}
+
+.base::before {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 22px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #d4af37, #f8e7ad 40%, #e4c86a 60%, #b8923e);
+  box-shadow: 0 0 8px rgb(212 175 55 / 0.35);
+}
+
+.base::after {
+  content: "";
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.22), transparent);
+  pointer-events: none;
+}
+
+.hint {
+  margin-top: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.hint-dot {
+  display: inline-block;
+  margin-right: 0.35rem;
+  color: var(--color-gold);
+}
+
+/* —— Vela de aniversário —— */
+.candle-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.35rem;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, rgb(60 30 100 / 0.5), rgb(18 8 32 / 0.92));
+  transition: opacity 800ms ease, visibility 800ms ease;
+}
+
+.candle-screen.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.candle-prompt {
+  max-width: 22rem;
+  margin: 0 0 1.75rem;
+  color: var(--color-pearl);
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 4vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.55;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.4);
+}
+
+.candle-hit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: scale 150ms ease-out;
+}
+
+.candle-hit:active:not(:disabled) { scale: 0.97; }
+.candle-hit:disabled { cursor: default; }
+
+.candle {
+  position: relative;
+  width: 48px;
+  height: 120px;
+}
+
+.candle-body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 28px;
+  height: 88px;
+  transform: translateX(-50%);
+  border-radius: 4px 4px 6px 6px;
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.25) 0%, transparent 40%),
+    linear-gradient(180deg, #f0d878 0%, #d4af37 40%, #b8923e 100%);
+  box-shadow:
+    0 0 24px rgb(212 175 55 / 0.35),
+    inset -4px 0 8px rgb(0 0 0 / 0.15);
+}
+
+.candle-body::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 32px;
+  height: 8px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #f8e7ad, #d4af37);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+}
+
+.wick {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  width: 2px;
+  height: 12px;
+  transform: translateX(-50%);
+  background: #3a2a18;
+  border-radius: 1px;
+  z-index: 2;
+}
+
+.flame {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 22px;
+  height: 36px;
+  transform: translateX(-50%);
+  z-index: 3;
+  transform-origin: center bottom;
+  animation: flicker 0.18s ease-in-out infinite alternate;
+  transition: opacity 400ms ease, transform 500ms ease;
+}
+
+.flame.is-out {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.2) translateY(12px);
+}
+
+.flame-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 50% 70%, #fff6c8 0%, #ffd060 35%, #ff8c20 70%, transparent 100%);
+  filter: blur(0.5px);
+  box-shadow: 0 0 18px 6px rgb(255 180 40 / 0.55), 0 0 40px 12px rgb(255 140 20 / 0.25);
+}
+
+.flame-core {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 8px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0%, #ffe8a0 60%, transparent 100%);
+}
+
+.smoke {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 40px;
+  height: 60px;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.smoke.is-rising {
+  animation: smoke-rise 1.4s ease-out forwards;
+}
+
+.smoke-puff {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgb(200 200 210 / 0.35);
+  filter: blur(3px);
+  transform: translateX(-50%);
+}
+
+.candle-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgb(255 255 255 / 0.7);
+}
+
+.blessing {
+  max-width: 20rem;
+  margin: 1.5rem 0 0;
+  color: var(--color-gold);
+  font-family: var(--font-script);
+  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  line-height: 1.25;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 700ms ease 200ms, transform 700ms ease 200ms;
+  text-shadow: 0 0 20px rgb(212 175 55 / 0.4);
+}
+
+.blessing.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* —— Player vinil —— */
+.dock {
+  position: fixed;
+  top: calc(0.75rem + env(safe-area-inset-top));
+  right: calc(0.75rem + env(safe-area-inset-right));
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.4rem 0.75rem 0.4rem 0.4rem;
+  border: 1px solid rgb(212 175 55 / 0.55);
+  border-radius: 999px;
+  background: rgb(30 15 55 / 0.72);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.vinyl {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background:
+    radial-gradient(circle at 50% 50%, #c9a0e8 0 18%, transparent 19%),
+    repeating-radial-gradient(circle at 50% 50%, #2a1450 0 2px, #3b2160 2px 4px);
+  box-shadow:
+    0 0 0 2px rgb(212 175 55 / 0.7),
+    0 0 12px rgb(212 175 55 / 0.25),
+    inset 0 0 8px rgb(0 0 0 / 0.4);
+  color: var(--color-pearl);
+  display: grid;
+  place-items: center;
+  transition: scale 150ms ease-out;
+}
+
+.vinyl:active { scale: 0.96; }
+
+.vinyl.is-spinning {
+  animation: spin 3.2s linear infinite;
+}
+
+.vinyl svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
+}
+
+.vinyl.is-spinning svg {
+  animation: spin-reverse 3.2s linear infinite;
+}
+
+.dock input[type="range"] {
+  width: 88px;
+  accent-color: var(--color-gold);
+}
+
+.dock-note {
+  width: auto;
+  max-width: 7.2rem;
+  margin: 0;
+  padding-right: 0.2rem;
+  color: rgb(255 255 255 / 0.75);
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  line-height: 1.25;
+}
+
+/* —— Conteúdo principal —— */
+.card-main {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 900ms ease, transform 900ms ease;
+  color: var(--color-ink);
+}
+
+.card-main.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.wrap {
+  width: min(42rem, calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding-top: calc(5.6rem + env(safe-area-inset-top));
+  padding-bottom: 1rem;
+}
+
+.block {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 700ms cubic-bezier(0.16, 0.84, 0.28, 1), transform 700ms cubic-bezier(0.16, 0.84, 0.28, 1);
+}
+
+.block.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.block + .block { margin-top: 3.5rem; }
+
+.cross {
+  display: block;
+  width: 34px;
+  height: 50px;
+  margin: 0 auto 0.85rem;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgb(212 175 55 / 0.65));
+}
+
+.cross path {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 2.15;
+  stroke-linecap: round;
+}
+
+.flourish {
+  display: block;
+  width: min(12rem, 56%);
+  height: 16px;
+  margin: 0.35rem auto 0.85rem;
+  color: var(--color-gold);
+}
+
+.hero-title {
+  margin: 0;
+  color: var(--color-pearl);
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.12;
+  text-align: center;
+  text-shadow: 0 4px 28px rgb(0 0 0 / 0.35);
+}
+
+.hero-title span { display: block; }
+.hero-title span:first-child { font-size: clamp(2.35rem, 9vw, 3.55rem); }
+.hero-title span:last-child { font-size: clamp(2.65rem, 11vw, 4.35rem); }
+
+.date-line {
+  margin: 0.55rem 0 0;
+  color: rgb(255 255 255 / 0.72);
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.verse {
+  margin-top: 1.75rem;
+  padding: 1.45rem 1.15rem 1.2rem;
+  border: 1px solid rgb(212 175 55 / 0.72);
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 0 0 5px rgb(255 255 255 / 0.28), 0 16px 40px rgb(0 0 0 / 0.12);
+  backdrop-filter: blur(16px);
+  text-align: center;
+}
+
+.verse p {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: clamp(1.28rem, 4.4vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.verse p + p { margin-top: 0.85rem; }
+
+.verse cite {
+  display: block;
+  margin-top: 1rem;
+  color: var(--color-gold-deep);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.lead {
+  margin: 0 0 1.15rem;
+  color: var(--color-pearl);
+  font-size: clamp(1.35rem, 4.6vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+}
+
+.ticks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.tick {
+  padding: 0.95rem 0.4rem 0.8rem;
+  border: 1px solid rgb(212 175 55 / 0.5);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.58);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  backdrop-filter: blur(14px);
+  text-align: center;
+}
+
+.tick-num {
+  display: block;
+  color: var(--color-deep);
+  font-family: var(--font-sans);
+  font-size: clamp(1.7rem, 7vw, 2.25rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.tick-label {
+  display: block;
+  margin-top: 0.45rem;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.letter-kicker,
+.section-title {
+  margin: 0 0 0.85rem;
+  color: var(--color-pearl);
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 8vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.3);
+}
+
+.letter {
+  padding: clamp(1.45rem, 5vw, 2.6rem);
+  border: 1px solid rgb(212 175 55 / 0.48);
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, rgb(255 252 248 / 0.96), rgb(255 246 251 / 0.94));
+  box-shadow: 0 22px 50px rgb(0 0 0 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+
+.letter p {
+  margin: 0 0 1.15rem;
+  color: var(--color-ink);
+  font-size: 1.14rem;
+  line-height: 1.78;
+}
+
+.letter p:last-child { margin-bottom: 0; }
+
+.letter .salute {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-script);
+  font-size: 2.15rem;
+  line-height: 1.15;
+  color: var(--color-violet);
+}
+
+/* —— Oração —— */
+.prayer {
+  padding: clamp(1.5rem, 5vw, 2.4rem);
+  border: 1px solid rgb(212 175 55 / 0.75);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(212 175 55 / 0.12), transparent 55%),
+    linear-gradient(180deg, #2a1450 0%, #1a0b2e 100%);
+  box-shadow: 0 20px 48px rgb(0 0 0 / 0.25), inset 0 0 0 4px rgb(212 175 55 / 0.12);
+  color: var(--color-pearl);
+  text-align: center;
+}
+
+.prayer-cross {
+  display: block;
+  width: 28px;
+  height: 42px;
+  margin: 0 auto 1rem;
+  filter: drop-shadow(0 0 10px rgb(212 175 55 / 0.8));
+  animation: cross-glow 3s ease-in-out infinite;
+}
+
+.prayer-cross path {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.prayer h2 {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  font-weight: 400;
+  color: var(--color-gold);
+}
+
+.prayer p {
+  margin: 0 0 1rem;
+  font-size: 1.08rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.prayer p:last-child { margin-bottom: 0; }
+
+.prayer .amen {
+  margin-top: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.reason-count {
+  margin: 0.35rem 0 1rem;
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.reason-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 10.5rem;
+  margin-bottom: 1.1rem;
+  padding: 1.35rem 1.15rem;
+  border: 1px solid rgb(212 175 55 / 0.55);
+  border-radius: var(--radius-card);
+  background: rgb(255 255 255 / 0.58);
+  box-shadow: inset 0 0 0 4px rgb(255 255 255 / 0.25);
+  backdrop-filter: blur(16px);
+}
+
+.reason-text {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--color-ink);
+  font-size: clamp(1.25rem, 4.2vw, 1.55rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-align: center;
+  transition: opacity 220ms ease, transform 220ms ease, filter 220ms ease;
+}
+
+.reason-text.is-out {
+  opacity: 0;
+  transform: translateY(-8px);
+  filter: blur(4px);
+}
+
+.reason-next {
+  display: block;
+  width: min(100%, 22rem);
+  min-height: 48px;
+  margin: 0 auto;
+  padding: 0.75rem 1.2rem;
+  border: 1px solid rgb(212 175 55 / 0.8);
+  border-radius: 999px;
+  background: var(--color-deep);
+  color: var(--color-pearl);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: 0 12px 26px rgb(59 33 95 / 0.24);
+  transition: scale 150ms ease-out, background-color 150ms ease;
+}
+
+.reason-next:active { scale: 0.96; }
+
+/* —— Linha do tempo de memórias —— */
+.memories {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+.memories::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  left: 0.35rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-gold), rgb(212 175 55 / 0.2));
+  border-radius: 2px;
+}
+
+.memory {
+  position: relative;
+  margin-bottom: 1.1rem;
+  padding: 1.1rem 1.15rem 1.05rem;
+  border: 1px solid rgb(212 175 55 / 0.5);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 0.6);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.7);
+  backdrop-filter: blur(14px);
+}
+
+.memory:last-child { margin-bottom: 0; }
+
+.memory::before {
+  content: "";
+  position: absolute;
+  top: 1.35rem;
+  left: -1.22rem;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-gold);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f8e7ad, #d4af37);
+  box-shadow: 0 0 10px rgb(212 175 55 / 0.55);
+}
+
+.memory-date {
+  margin: 0;
+  color: var(--color-gold-deep);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.memory-title {
+  margin: 0.35rem 0 0;
+  color: var(--color-deep);
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 4vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* —— Promessas seláveis —— */
+.promises {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.promise {
+  position: relative;
+  overflow: hidden;
+  padding: 1.2rem 1.15rem 1.15rem;
+  border: 1px solid rgb(212 175 55 / 0.65);
+  border-radius: 1rem;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.72), rgb(244 234 255 / 0.88));
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.1);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 200ms ease;
+  min-height: 5.2rem;
+}
+
+.promise:active { transform: scale(0.98); }
+
+.promise-label {
+  margin: 0;
+  color: var(--color-gold-deep);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.promise-text {
+  margin: 0.4rem 0 0;
+  color: var(--color-deep);
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.promise-stamp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(30 15 55 / 0.55);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 350ms ease;
+}
+
+.promise.is-sealed .promise-stamp { opacity: 1; }
+
+.promise-stamp span {
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--color-gold);
+  border-radius: 0.5rem;
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  box-shadow: 0 0 0 1px rgb(212 175 55 / 0.3);
+  background: rgb(26 11 46 / 0.7);
+}
+
+/* —— Carta do futuro —— */
+.future-envelope {
+  padding: clamp(1.4rem, 5vw, 2.2rem);
+  border: 1px solid rgb(212 175 55 / 0.65);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(212 175 55 / 0.1), transparent 55%),
+    linear-gradient(180deg, rgb(255 252 248 / 0.96), rgb(248 236 255 / 0.94));
+  box-shadow: 0 20px 48px rgb(0 0 0 / 0.12), inset 0 1px 0 rgb(255 255 255 / 0.8);
+  text-align: center;
+}
+
+.future-seal {
+  display: inline-block;
+  margin-bottom: 0.85rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgb(212 175 55 / 0.7);
+  border-radius: 999px;
+  color: var(--color-gold-deep);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: rgb(212 175 55 / 0.12);
+}
+
+.future-envelope .future-body {
+  margin: 0 0 1rem;
+  color: var(--color-ink);
+  font-size: 1.08rem;
+  font-style: italic;
+  line-height: 1.75;
+  text-align: left;
+}
+
+.future-envelope .future-body:first-of-type { margin-top: 0.5rem; }
+
+.future-meta {
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(212 175 55 / 0.35);
+  color: var(--color-violet);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.future-meta strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--color-deep);
+}
+
+/* —— Vales-presente —— */
+.vouchers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.voucher {
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem 1.15rem 1.15rem;
+  border: 1px solid rgb(212 175 55 / 0.7);
+  border-radius: 1rem;
+  background:
+    linear-gradient(135deg, rgb(255 248 230 / 0.92), rgb(255 255 255 / 0.72)),
+    linear-gradient(180deg, #f8e7ad, #fff);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.1);
+  text-align: center;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+  cursor: pointer;
+  min-height: 5.5rem;
+}
+
+.voucher:active { transform: scale(0.98); }
+
+.voucher-label {
+  margin: 0;
+  color: var(--color-gold-deep);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.voucher-text {
+  margin: 0.45rem 0 0;
+  color: var(--color-deep);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.voucher-stamp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(30 15 55 / 0.55);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 350ms ease;
+}
+
+.voucher.is-claimed .voucher-stamp { opacity: 1; }
+
+.voucher-stamp span {
+  padding: 0.55rem 1rem;
+  border: 2px solid var(--color-gold);
+  border-radius: 0.5rem;
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  box-shadow: 0 0 0 1px rgb(212 175 55 / 0.3);
+  background: rgb(26 11 46 / 0.7);
+}
+
+/* —— Rodapé e modal —— */
+.footer {
+  margin-top: 4rem;
+  padding: 4.5rem 1.25rem calc(3.5rem + env(safe-area-inset-bottom));
+  border-top: 1px solid rgb(212 175 55 / 0.35);
+  background: linear-gradient(180deg, transparent 0%, #1a0b2e 18%, #0e0618 100%);
+  color: var(--color-pearl);
+  text-align: center;
+}
+
+.sign {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(2.05rem, 8vw, 3rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.heart {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 0.35rem;
+  vertical-align: middle;
+  transform-origin: center;
+  animation: beat 1.6s ease-in-out infinite;
+}
+
+.heart path { fill: var(--color-gold); }
+
+.secret-btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgb(212 175 55 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.04);
+  color: rgb(255 255 255 / 0.55);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: color 200ms ease, border-color 200ms ease, background 200ms ease;
+}
+
+.secret-btn:hover,
+.secret-btn:focus-visible {
+  color: var(--color-gold);
+  border-color: rgb(212 175 55 / 0.7);
+  background: rgb(212 175 55 / 0.08);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgb(10 4 22 / 0.72);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  width: min(100%, 24rem);
+  padding: 1.75rem 1.4rem 1.5rem;
+  border: 1px solid rgb(212 175 55 / 0.65);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(212 175 55 / 0.15), transparent 50%),
+    linear-gradient(180deg, #2a1450, #1a0b2e);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.4);
+  color: var(--color-pearl);
+  text-align: center;
+  transform: translateY(16px) scale(0.97);
+  transition: transform 350ms cubic-bezier(0.16, 0.84, 0.28, 1);
+}
+
+.modal-backdrop.is-open .modal {
+  transform: none;
+}
+
+.modal h3 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-script);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-gold);
+}
+
+.modal p {
+  margin: 0 0 0.9rem;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.65;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.modal p:last-of-type { margin-bottom: 1.25rem; }
+
+.modal-close {
+  min-height: 44px;
+  padding: 0.55rem 1.4rem;
+  border: 1px solid rgb(212 175 55 / 0.7);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+/* Confetti canvas */
+#confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@keyframes invite {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.03); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+}
+
+@keyframes flicker {
+  0% { transform: translateX(-50%) scale(1) rotate(-2deg); }
+  100% { transform: translateX(-50%) scale(1.08) rotate(2deg); }
+}
+
+@keyframes smoke-rise {
+  0% { opacity: 0.6; transform: translateX(-50%) translateY(0) scale(0.6); }
+  40% { opacity: 0.45; }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-55px) scale(1.6); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes godrays {
+  0% { opacity: 0.55; }
+  100% { opacity: 0.9; }
+}
+
+@keyframes cross-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgb(212 175 55 / 0.55)); }
+  50% { filter: drop-shadow(0 0 16px rgb(212 175 55 / 0.95)); }
+}
+
+@media (min-width: 720px) {
+  .ticks { grid-template-columns: repeat(4, 1fr); }
+  .gift-title { max-width: 26rem; }
+  .wrap { width: min(44rem, calc(100% - 4rem)); }
+  .vouchers { grid-template-columns: 1fr 1fr; }
+  .promises { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky::before, .sky::after, .present, .heart, .flame, .vinyl.is-spinning, .vinyl.is-spinning svg, .prayer-cross {
+    animation: none !important;
+  }
+  .lid, .aura, .gift-screen, .candle-screen, .card-main, .reason-text, .block, .blessing, .modal-backdrop, .modal {
+    transition: none !important;
+  }
+  .block { opacity: 1; transform: none; }
+}
+  </style>
+</head>
+<body class="is-locked">
+  <div class="sky">
+    <canvas id="petals" class="petals" aria-hidden="true" hidden></canvas>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <audio id="song" preload="none" loop></audio>
+
+    <!-- Caixa de presente -->
+    <div class="gift-screen" id="gift">
+      <p class="gift-kicker">18 de janeiro</p>
+      <p class="gift-title">Um presente especial de aniversário para você, Sara...</p>
+      <button type="button" class="gift-hit" id="open" aria-label="Abrir o presente">
+        <span class="present-wrap" aria-hidden="true">
+          <span class="present" id="present">
+            <span class="aura"></span>
+            <span class="lid">
+              <span class="bow">
+                <span class="loop loop-l"></span>
+                <span class="loop loop-r"></span>
+                <span class="knot"></span>
+                <span class="tail tail-l"></span>
+                <span class="tail tail-r"></span>
+              </span>
+              <span class="lid-top"></span>
+            </span>
+            <span class="base"></span>
+          </span>
+        </span>
+        <span class="hint"><span class="hint-dot" aria-hidden="true">✦</span>Toque na caixa para abrir seu presente</span>
+      </button>
+    </div>
+
+    <!-- Vela de aniversário -->
+    <div class="candle-screen" id="candle" hidden>
+      <p class="candle-prompt">Antes de ler o que escrevi para você, feche os olhos, faça um pedido a Deus para este novo ano de vida e toque na chama para soprar a vela...</p>
+      <button type="button" class="candle-hit" id="blow" aria-label="Soprar a vela">
+        <span class="candle" aria-hidden="true">
+          <span class="smoke" id="smoke"><span class="smoke-puff"></span></span>
+          <span class="flame" id="flame">
+            <span class="flame-inner"></span>
+            <span class="flame-core"></span>
+          </span>
+          <span class="wick"></span>
+          <span class="candle-body"></span>
+        </span>
+        <span class="candle-label">Toque na chama</span>
+      </button>
+      <p class="blessing" id="blessing">Que Deus realize cada sonho do seu coração, minha princesa.</p>
+    </div>
+
+    <!-- Player vinil -->
+    <div class="dock" id="dock" role="region" aria-label="Controle da música" hidden>
+      <button type="button" class="vinyl" id="toggle" aria-label="Tocar música">
+        <svg id="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+        <svg id="icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" hidden><path fill="currentColor" d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
+      </button>
+      <input id="seek" type="range" min="0" max="0" step="0.1" value="0" aria-label="Progresso da música" disabled>
+      <p class="dock-note" id="note" hidden>Adicione musica.mp3</p>
+    </div>
+
+    <main class="card-main" id="card" inert>
+      <div class="wrap">
+        <header class="block reveal">
+          <svg class="cross" viewBox="0 0 64 92" aria-hidden="true"><path d="M32 8 V84"/><path d="M14 30 H50"/></svg>
+          <h1 class="hero-title" id="title" tabindex="-1"><span>Feliz Aniversário,</span><span>Minha Princesa Sara!</span></h1>
+          <p class="date-line">18 de Janeiro</p>
+          <svg class="flourish" viewBox="0 0 180 16" aria-hidden="true"><path d="M2 8 H68" fill="none" stroke="currentColor" stroke-width="0.7"/><path d="M112 8 H178" fill="none" stroke="currentColor" stroke-width="0.7"/><path d="M78 8c8-7 16-7 24 0-8 7-16 7-24 0z" fill="none" stroke="currentColor" stroke-width="0.7"/><circle cx="90" cy="8" r="1.4" fill="currentColor"/></svg>
+          <blockquote class="verse">
+            <p>Assim, eles já não são dois,<br>mas sim uma só carne.</p>
+            <p>Portanto, o que Deus uniu,<br>ninguém separe.</p>
+            <cite>Mateus 19:6</cite>
+          </blockquote>
+        </header>
+
+        <section class="block reveal" aria-label="Tempo juntos">
+          <p class="lead">O tempo que Deus já me permitiu te amar:</p>
+          <div class="ticks">
+            <div class="tick"><span class="tick-num" id="d">—</span><span class="tick-label">Dias</span></div>
+            <div class="tick"><span class="tick-num" id="h">—</span><span class="tick-label">Horas</span></div>
+            <div class="tick"><span class="tick-num" id="m">—</span><span class="tick-label">Minutos</span></div>
+            <div class="tick"><span class="tick-num" id="s">—</span><span class="tick-label">Segundos</span></div>
+          </div>
+        </section>
+
+        <section class="block reveal" aria-label="Carta">
+          <h2 class="letter-kicker">Uma carta para você</h2>
+          <article class="letter">
+<!-- ========== INÍCIO DO TEXTO DA CARTA — personalize daqui ========== -->
+<p class="salute">Minha Sara,</p>
+<p>Hoje o calendário chega ao dia 18 de janeiro e o mundo inteiro parece respirar diferente. Não é um dia qualquer. É o dia em que Deus, em sua infinita generosidade, decidiu que a terra precisava da sua luz. É o dia em que a mulher que eu amo nasceu — e, sem saber, já começava a escrever a parte mais bela da minha história.</p>
+<p>Antes de qualquer palavra sobre nós, eu quero ajoelhar o coração. Obrigado, Senhor, pelo milagre da vida da Sara. Obrigado por tê-la sonhado antes mesmo que o tempo existisse, por ter moldado cada detalhe do seu rosto, da sua voz, da sua fé e da sua doçura. Obrigado por guardá-la, por sustentá-la e por, em um dia de graça, ter permitido que os nossos caminhos se encontrassem. Nada em você me parece acaso. Você é resposta. Você é graça com nome e sobrenome de amor.</p>
+<p>Sara, você transformou os meus dias de um jeito que eu ainda não consigo medir por inteiro. Antes de você, o tempo passava; depois de você, o tempo habita. Quando você chega, alguma coisa em mim se aquieta — a pressa perde o volume, a solidão perde o endereço, e o peito, que às vezes andava inquieto, aprende de novo a respirar em paz. Você trouxe luz sem precisar de holofote. Trouxe paz sem precisar de discurso. Trouxe fé vivida no cotidiano, na oração quieta, no olhar que diz “estou aqui” sem usar as palavras.</p>
+<p>Eu amo o seu jeito inteiro. Amo a delicadeza que não se confunde com fragilidade, a firmeza que não precisa gritar, a bondade que parece natural em você como o ar. Amo a forma como você me faz querer ser um homem mais verdadeiro, mais paciente, mais de Deus. Você não é enfeite na minha vida. Você é caminho. Dois corações que o Senhor aproximou para aprenderem, com respeito e verdade, a ser uma só carne.</p>
+<p>Neste aniversário, eu não te desejo apenas coisas bonitas de cartão. Eu prometo. Prometo estar ao seu lado cuidando, respeitando e amando cada detalhe de quem você é — nos dias leves e nos dias que pesarem, nas alegrias óbvias e nas vitórias silenciosas. Prometo honrar a mulher que você é e a mulher que ainda está se tornando. Prometo pedir a Deus, todos os dias, que o nosso amor continue sendo guiado por Ele.</p>
+<p>Se algum dia a estrada ficar escura, lembre-se: você não caminha sozinha. Deus vai à frente. Nossa Senhora não solta a sua mão. E eu estou aqui — aprendendo a amar você com reverência, com cuidado e com gratidão. Obrigado por existir, Sara. Obrigado por deixar que a minha história se encontre com a sua.</p>
+<p>Feliz aniversário, minha princesa. Que este novo ano da sua vida seja cheio da presença de Deus, de riso leve, de sonhos cumpridos e da certeza profunda de que você é amada: por Ele, de um amor eterno, e por mim, de um amor que quer o seu bem, a sua santidade e a sua alegria. Eu estou aqui. Hoje, e em todos os dias que ainda vão nascer.</p>
+<!-- ========== FIM DO TEXTO DA CARTA ========== -->
+          </article>
+        </section>
+
+        <section class="block reveal" aria-label="Oração">
+          <div class="prayer">
+            <svg class="prayer-cross" viewBox="0 0 64 92" aria-hidden="true"><path d="M32 8 V84"/><path d="M14 30 H50"/></svg>
+            <h2>Minha oração por você hoje</h2>
+            <p>Senhor, meu Deus, neste dia 18 de janeiro eu venho diante de Ti com o coração cheio de gratidão. Obrigado pela vida da Sara — pela luz que ela carrega, pela fé que ela vive e pelo amor que ela espalha sem esforço.</p>
+            <p>Eu Te peço, Pai, que cubras a Sara com o Teu manto sagrado neste aniversário. Protege a sua saúde, guarda o seu corpo e a sua alma, e afasta dela tudo o que puder ferir a paz que vem de Ti. Ilumina os passos dela, Senhor. Que cada decisão, cada sonho e cada caminho seja guiado pela Tua sabedoria.</p>
+            <p>Fortalece a fé dela. Que ela nunca se esqueça de que é filha amada, escolhida e cuidada. E, se for da Tua vontade, abençoa também o nosso relacionamento: que o nosso amor seja sempre puro, paciente, respeitoso e guiado pelo amor de Cristo — um amor que edifica, que persevera e que aponta para o céu.</p>
+            <p>Nossa Senhora, Mãe de Deus e nossa Mãe, eu te peço: cobre a Sara com o teu manto maternal. Caminha com ela, consola o coração dela nos dias difíceis e intercede por nós junto ao teu Filho.</p>
+            <p class="amen">Amém.</p>
+          </div>
+        </section>
+
+        <section class="block reveal" aria-label="Nossas memórias">
+          <h2 class="section-title">Nossas memórias</h2>
+          <p class="reason-count">Os primeiros capítulos da nossa história</p>
+          <div class="memories">
+            <article class="memory">
+              <p class="memory-date">07 de setembro de 2026</p>
+              <p class="memory-title">O dia que eu te conheci</p>
+            </article>
+            <article class="memory">
+              <p class="memory-date">16 de setembro de 2026</p>
+              <p class="memory-title">A primeira mensagem que eu mandei para você</p>
+            </article>
+            <article class="memory">
+              <p class="memory-date">17 de setembro de 2026</p>
+              <p class="memory-title">O começo de tudo</p>
+            </article>
+            <article class="memory">
+              <p class="memory-date">21 de setembro de 2026</p>
+              <p class="memory-title">Nosso primeiro beijo — nunca vou esquecer</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="block reveal" aria-label="Promessas">
+          <h2 class="section-title">Minhas promessas a você</h2>
+          <p class="reason-count">Toque para selar cada promessa</p>
+          <div class="promises" id="promises">
+            <button type="button" class="promise" data-promise="0">
+              <p class="promise-label">Promessa</p>
+              <p class="promise-text">Ficar com você para sempre</p>
+              <span class="promise-stamp" aria-hidden="true"><span>Selada com amor ♥</span></span>
+            </button>
+            <button type="button" class="promise" data-promise="1">
+              <p class="promise-label">Promessa</p>
+              <p class="promise-text">Casar com você</p>
+              <span class="promise-stamp" aria-hidden="true"><span>Selada com amor ♥</span></span>
+            </button>
+            <button type="button" class="promise" data-promise="2">
+              <p class="promise-label">Promessa</p>
+              <p class="promise-text">Ter uma família com você</p>
+              <span class="promise-stamp" aria-hidden="true"><span>Selada com amor ♥</span></span>
+            </button>
+            <button type="button" class="promise" data-promise="3">
+              <p class="promise-label">Promessa</p>
+              <p class="promise-text">Seguir a Deus ao seu lado</p>
+              <span class="promise-stamp" aria-hidden="true"><span>Selada com amor ♥</span></span>
+            </button>
+            <button type="button" class="promise" data-promise="4">
+              <p class="promise-label">Promessa</p>
+              <p class="promise-text">Te amar por toda a eternidade</p>
+              <span class="promise-stamp" aria-hidden="true"><span>Selada com amor ♥</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="block reveal" aria-label="Motivos">
+          <h2 class="section-title">Infinitos motivos pelos quais eu te amo</h2>
+          <p class="reason-count" id="count">Motivo #1 de ∞</p>
+          <div class="reason-card"><p class="reason-text" id="reason"></p></div>
+          <button type="button" class="reason-next" id="next">Descobrir próximo motivo ✨</button>
+        </section>
+
+        <section class="block reveal" aria-label="Mimos de aniversário">
+          <h2 class="section-title">Mimos de aniversário</h2>
+          <p class="reason-count">Toque para resgatar</p>
+          <div class="vouchers" id="vouchers">
+            <button type="button" class="voucher" data-voucher="0">
+              <p class="voucher-label">Vale-presente</p>
+              <p class="voucher-text">Vale um abraço bem apertado e demorado</p>
+              <span class="voucher-stamp" aria-hidden="true"><span>Resgatado com amor ♥</span></span>
+            </button>
+            <button type="button" class="voucher" data-voucher="1">
+              <p class="voucher-label">Vale-presente</p>
+              <p class="voucher-text">Vale um encontro especial planejado só para você</p>
+              <span class="voucher-stamp" aria-hidden="true"><span>Resgatado com amor ♥</span></span>
+            </button>
+            <button type="button" class="voucher" data-voucher="2">
+              <p class="voucher-label">Vale-presente</p>
+              <p class="voucher-text">Vale uma oração juntos agradecendo pela sua vida</p>
+              <span class="voucher-stamp" aria-hidden="true"><span>Resgatado com amor ♥</span></span>
+            </button>
+            <button type="button" class="voucher" data-voucher="3">
+              <p class="voucher-label">Vale-presente</p>
+              <p class="voucher-text">Vale realizar um desejo seu hoje</p>
+              <span class="voucher-stamp" aria-hidden="true"><span>Resgatado com amor ♥</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="block reveal" aria-label="Carta do futuro">
+          <h2 class="section-title">Carta do futuro</h2>
+          <p class="reason-count">Para abrir com o coração</p>
+          <div class="future-envelope">
+            <span class="future-seal">De Iago (futuro) · Para Sara (passado)</span>
+            <p class="future-body">Oii meu amorzinho,</p>
+            <p class="future-body">Eu sou o seu marido do futuro. Estou aqui para te falar que o seu futuro comigo é grandioso. Vai ter algumas dificuldades, obstáculos, mas eu e você nos juntamos e conseguimos chegar até aqui.</p>
+            <p class="future-body">Nesse momento eu escrevi essa carta para você, porque eu vou casar com alguém muito especial para mim. Então não se esqueça: o eu do passado ainda te ama muito e vai sempre estar ao seu lado para te ajudar.</p>
+            <p class="future-body">Eu te amo muito. E até o futuro.</p>
+            <p class="future-meta">
+              Com todo o amor de quem já escolheu você
+              <strong>Iago</strong>
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <p class="sign">
+          Com todo o meu amor, hoje e sempre.
+          <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.1C5 8 6.8 6.2 9.1 6.2c1.3 0 2.4.6 2.9 1.6.5-1 1.6-1.6 2.9-1.6 2.3 0 4.1 1.8 4.1 4.7C19 15.6 12 20 12 20z"/></svg>
+        </p>
+        <button type="button" class="secret-btn" id="secret-open">Clique aqui quando sentir saudade...</button>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal">
+      <h3 id="modal-title">Para os dias de saudade</h3>
+      <p>Se você está lendo isto, talvez o coração esteja um pouco apertado. Está tudo bem sentir falta. A saudade também é uma forma de amor que insiste em existir.</p>
+      <p>Fecha os olhos por um instante. Eu estou com você — na oração, na memória do seu sorriso e na promessa de cuidar do nosso caminho. Deus não se esquece de nós, e eu também não me esqueço de você.</p>
+      <p>Respira. Você é amada. Hoje, agora, e em cada distância que a vida colocar entre a gente.</p>
+      <button type="button" class="modal-close" id="secret-close">Guardar no coração</button>
+    </div>
+  </div>
+
+  <script>
+    const TOGETHER = Date.parse("2026-09-16T00:00:00-03:00");
+    const CORE = [
+      "O seu sorriso, que chega devagar e ilumina o dia inteiro.",
+      "O jeito doce com que você pronuncia o meu nome.",
+      "A fé sincera que mora no seu olhar, sem precisar de palco.",
+      "A paz que entra com você, mesmo quando o mundo está barulhento.",
+      "O carinho das suas mãos, simples e profundo ao mesmo tempo.",
+      "A delicadeza com que você trata quem quase ninguém nota.",
+      "O brilho dos seus olhos quando a alegria te pega de surpresa.",
+      "A sua risada, leve como uma oração de gratidão.",
+      "O modo como você reza: inteira, honesta, sem pressa.",
+      "A luz que você carrega sem perceber que está carregando.",
+      "A forma como você escuta até o que eu ainda não sei dizer.",
+      "O seu abraço, que parece casa.",
+      "A doçura das suas palavras quando eu estou cansado.",
+      "A coragem gentil com que você enfrenta o que pesa.",
+      "O silêncio bom que existe quando estamos juntos.",
+      "A paciência com que você me ensina a amar melhor.",
+      "O seu coração generoso, que sempre acha um lugar para o outro.",
+      "A maneira como a sua presença organiza o meu caos.",
+      "A pureza do seu jeito de se alegrar com coisas pequenas.",
+      "A fidelidade discreta com que você cuida de quem ama.",
+      "O jeito como você fala de Deus, com a confiança de uma filha.",
+      "A ternura que você guarda até nos dias difíceis.",
+      "O brilho sereno da sua alma quando você está em paz.",
+      "A forma como você me faz querer ser um homem mais verdadeiro.",
+      "O seu olhar de “está tudo bem”, que realmente acalma.",
+      "A graça com que você existe, sem precisar provar nada.",
+      "O cuidado escondido nos detalhes que só você percebe.",
+      "A sua voz mansa, que eu reconheceria em qualquer lugar.",
+      "O modo como você transforma um dia comum em memória.",
+      "A bondade que em você parece natural, não ensaiada.",
+      "A luz do seu rosto quando o sol te encontra.",
+      "O jeito como você respeita o meu tempo e o seu.",
+      "A esperança teimosa que você carrega no peito.",
+      "A forma como você me aproxima do céu sem fazer um discurso.",
+      "O seu sorriso de canto, aquele que é só nosso.",
+      "A delicadeza da sua fé nos momentos em que eu vacilo.",
+      "O calor da sua mão entrelaçada na minha.",
+      "A maneira como você celebra a vida dos outros.",
+      "A paz que fica no ar depois que você passa.",
+      "A sinceridade com que você ama, sem máscara.",
+      "O jeito como você pede a bênção de Deus para nós dois.",
+      "A sua força quieta, que não precisa gritar para ser firme.",
+      "A doçura com que você corrige sem ferir.",
+      "O brilho limpo e quase infantil da sua alegria.",
+      "A forma como você guarda as nossas conversas no coração.",
+      "O modo como você me olha como se eu também fosse casa.",
+      "A sua oração silenciosa, que eu sinto mesmo sem ouvir.",
+      "A beleza da sua alma, mais rara do que qualquer vitrine.",
+      "O jeito como você diz “eu estou aqui” sem usar essas palavras.",
+      "A paz que permanece em mim horas depois de te ver.",
+      "A sua paciência com as minhas imperfeições.",
+      "O carinho que você oferece sem cobrar espetáculo.",
+      "A luz que Deus pôs em você e que ninguém apaga.",
+      "A forma como você sonha com um amor santo e verdadeiro.",
+      "O seu riso quando alguma coisa boba nos pega juntos.",
+      "A maneira como você cuida da própria alma com seriedade e doçura.",
+      "O jeito como o seu nome já é oração na minha boca.",
+      "A gratidão que você ensina só por existir.",
+      "A sua presença, que faz o tempo ficar pequeno e precioso.",
+      "O modo como você me lembra que o amor pode ser puro.",
+      "A delicadeza dos seus gestos quando ninguém está olhando.",
+      "A coragem de escolher o bem, mesmo quando custa.",
+      "O seu abraço de despedida, que ainda aquece depois.",
+      "A forma como você acredita em mim mais do que eu mereço.",
+      "A serenidade do seu rosto quando você confia.",
+      "O jeito como você transforma cuidado em linguagem.",
+      "A sua fé, que não é barulho: é raiz.",
+      "A luz suave que você deixa em cada lugar por onde passa.",
+      "O modo como você me faz agradecer antes mesmo de pedir.",
+      "A ternura com que você fala do futuro, sem medo e sem pressa.",
+      "O seu coração de princesa: nobre, sem arrogância.",
+      "A forma como você me devolve a calma só com um olhar.",
+      "A alegria limpa que nasce quando você sorri de verdade.",
+      "O jeito como você honra a sua família e a sua história.",
+      "A paz que eu sinto quando rezo por você e peço o manto de Nossa Senhora.",
+      "A sua doçura firme, que não se perde no meio do mundo.",
+      "O modo como cada dia ao seu lado reescreve a minha história.",
+      "A certeza, cada vez maior, de que você é resposta de oração.",
+      "O seu jeito de amar: inteiro, respeitoso e cheio de fé.",
+      "A graça de poder dizer, com verdade, que a minha vida ficou melhor desde você.",
+      "O brilho que fica nos seus olhos quando você fala do que ama.",
+      "A forma como você torna o ordinário digno de gratidão.",
+      "O carinho com que você guarda os nossos dias como quem guarda um tesouro.",
+      "A promessa silenciosa, no seu jeito, de um amor que quer durar.",
+      "Você, Sara: o motivo que segura todos os outros."
+    ];
+    const BECAUSE = ["você sorri e o dia inteiro muda de cor","a sua fé me puxa para mais perto de Deus","o seu abraço parece casa","a sua voz mansa acalma o que eu nem sabia nomear","você reza com o coração inteiro","a paz da sua presença organiza o meu peito","o seu carinho chega sem cobrar nada","você me olha como se o mundo pudesse esperar","a doçura do seu jeito é verdadeira","você escuta até o que eu ainda não sei dizer","a luz do seu rosto lembra promessa cumprida","a sua paciência me ensina a amar melhor","a sua bondade parece natural, não ensaiada","o silêncio ao seu lado é uma forma de oração","a sua coragem gentil não precisa de plateia","o cuidado das suas mãos diz o que as palavras não alcançam","a sua esperança é teimosa do jeito certo","o seu riso leve parece gratidão","a ternura do seu jeito sobrevive aos dias difíceis","a sua fidelidade é discreta e firme","você transforma um dia comum em graça","o seu nome já é descanso na minha boca","você me faz querer ser mais verdadeiro","a sua serenidade cabe no meio do barulho"];
+    const TAILS = ["e isso me faz agradecer a Deus em voz baixa","e o meu coração descansa","e o dia vira oração","e eu quero guardar isso para a vida inteira","e eu aprendo a amar com mais verdade","e parece bênção disfarçada de cotidiano","e a nossa história fica mais luminosa","e eu lembro que você é um presente","e cabe inteiro no meu peito","e eu chego um pouco mais perto do céu","e o tempo fica pequeno demais","e eu escolheria você de novo em cada manhã","e honra o que Deus uniu entre nós","e me devolve a paz sem pedir nada em troca","e torna esta vida mais digna de ser vivida","e eu celebro você neste 18 de janeiro e em todos os dias"];
+    const FRAMES = [
+      (b, t) => "Eu te amo porque " + b + ", " + t + ".",
+      (b, t) => "Há um motivo que não acaba: " + b + ", " + t + ".",
+      (b, t) => "Obrigado, Sara, porque " + b + ", " + t + ".",
+      (b, t) => "Meu coração sabe disto: " + b + ", " + t + ".",
+      (b, t) => "Se o amor pedisse uma explicação, eu diria que " + b + ", " + t + ".",
+      (b, t) => "Deus foi generoso comigo, porque " + b + ", " + t + "."
+    ];
+
+    function reasonAt(index) {
+      if (index < CORE.length) return CORE[index];
+      const n = index - CORE.length;
+      const span = BECAUSE.length * TAILS.length * FRAMES.length;
+      const cycle = Math.floor(n / span);
+      const i = n % span;
+      const because = BECAUSE[i % BECAUSE.length];
+      const tail = TAILS[Math.floor(i / BECAUSE.length) % TAILS.length];
+      const frame = FRAMES[Math.floor(i / (BECAUSE.length * TAILS.length)) % FRAMES.length];
+      const base = frame(because, tail);
+      if (cycle === 0) return base;
+      return base + " No motivo " + (index + 1) + ", isso continua sendo a mais pura verdade.";
+    }
+
+    const song = document.getElementById("song");
+    const seek = document.getElementById("seek");
+    const note = document.getElementById("note");
+    const iconPlay = document.getElementById("icon-play");
+    const iconPause = document.getElementById("icon-pause");
+    const toggle = document.getElementById("toggle");
+    const vinyl = toggle;
+    let playing = false;
+    let missing = false;
+    let armed = false;
+
+    function paintPlayer() {
+      iconPlay.hidden = playing;
+      iconPause.hidden = !playing;
+      toggle.setAttribute("aria-label", playing ? "Pausar música" : "Tocar música");
+      vinyl.classList.toggle("is-spinning", playing);
+      note.hidden = !missing;
+      seek.hidden = missing;
+    }
+
+    function arm() {
+      if (armed) return;
+      song.src = "musica.mp3";
+      armed = true;
+    }
+
+    function tryPlay() {
+      arm();
+      song.play().then(
+        () => { playing = true; missing = false; paintPlayer(); },
+        () => { playing = false; missing = true; paintPlayer(); }
+      );
+    }
+
+    document.getElementById("open").addEventListener("click", () => {
+      if (document.body.dataset.open) return;
+      document.body.dataset.open = "1";
+      document.getElementById("present").classList.add("is-opening");
+      document.getElementById("open").disabled = true;
+      document.getElementById("dock").hidden = false;
+      document.getElementById("petals").hidden = false;
+      startPetals();
+      tryPlay();
+      window.setTimeout(() => {
+        document.getElementById("gift").classList.add("is-gone");
+        const candle = document.getElementById("candle");
+        candle.hidden = false;
+      }, 900);
+    });
+
+    document.getElementById("blow").addEventListener("click", () => {
+      if (document.body.dataset.blown) return;
+      document.body.dataset.blown = "1";
+      document.getElementById("blow").disabled = true;
+      document.getElementById("flame").classList.add("is-out");
+      document.getElementById("smoke").classList.add("is-rising");
+      burstGold();
+      document.getElementById("blessing").classList.add("is-in");
+      window.setTimeout(() => {
+        document.getElementById("candle").classList.add("is-gone");
+        document.body.classList.remove("is-locked");
+        const card = document.getElementById("card");
+        card.inert = false;
+        card.classList.add("is-in");
+        document.getElementById("title").focus();
+        observeReveals();
+      }, 2200);
+    });
+
+    toggle.addEventListener("click", () => {
+      if (song.paused) tryPlay();
+      else { song.pause(); playing = false; paintPlayer(); }
+    });
+    song.addEventListener("timeupdate", () => { seek.value = String(song.currentTime || 0); });
+    song.addEventListener("loadedmetadata", () => {
+      const d = Number.isFinite(song.duration) ? song.duration : 0;
+      seek.max = String(d);
+      seek.disabled = !d;
+    });
+    seek.addEventListener("input", () => { if (song.duration) song.currentTime = Number(seek.value); });
+
+    const pad = (n) => String(n).padStart(2, "0");
+    function tick() {
+      const diff = Math.max(0, Date.now() - TOGETHER);
+      document.getElementById("d").textContent = String(Math.floor(diff / 86400000));
+      document.getElementById("h").textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      document.getElementById("m").textContent = pad(Math.floor((diff % 3600000) / 60000));
+      document.getElementById("s").textContent = pad(Math.floor((diff % 60000) / 1000));
+    }
+    tick();
+    window.setInterval(tick, 1000);
+
+    let reasonIndex = 0;
+    let reasonLock = false;
+    const reasonEl = document.getElementById("reason");
+    reasonEl.textContent = reasonAt(0);
+    document.getElementById("next").addEventListener("click", () => {
+      if (reasonLock) return;
+      reasonLock = true;
+      const upcoming = reasonIndex + 1;
+      reasonEl.classList.add("is-out");
+      window.setTimeout(() => {
+        reasonIndex = upcoming;
+        reasonEl.textContent = reasonAt(upcoming);
+        document.getElementById("count").textContent = "Motivo #" + (upcoming + 1) + " de ∞";
+        reasonEl.classList.remove("is-out");
+        reasonLock = false;
+      }, 220);
+    });
+
+    /* Scroll reveal */
+    function observeReveals() {
+      const blocks = document.querySelectorAll(".block.reveal");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        blocks.forEach((b) => b.classList.add("is-visible"));
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+      );
+      blocks.forEach((b) => io.observe(b));
+      // first block visible soon
+      window.setTimeout(() => {
+        const first = document.querySelector(".block.reveal");
+        if (first) first.classList.add("is-visible");
+      }, 200);
+    }
+
+    /* Vales */
+    document.querySelectorAll(".voucher").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("is-claimed")) return;
+        btn.classList.add("is-claimed");
+        btn.setAttribute("aria-pressed", "true");
+        confettiBurst(btn);
+      });
+    });
+
+    /* Promessas seláveis */
+    document.querySelectorAll(".promise").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("is-sealed")) return;
+        btn.classList.add("is-sealed");
+        btn.setAttribute("aria-pressed", "true");
+        confettiBurst(btn);
+      });
+    });
+
+    /* Modal secreto */
+    const modal = document.getElementById("modal");
+    document.getElementById("secret-open").addEventListener("click", () => {
+      modal.hidden = false;
+      requestAnimationFrame(() => modal.classList.add("is-open"));
+    });
+    document.getElementById("secret-close").addEventListener("click", () => {
+      modal.classList.remove("is-open");
+      window.setTimeout(() => { modal.hidden = true; }, 300);
+    });
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("is-open");
+        window.setTimeout(() => { modal.hidden = true; }, 300);
+      }
+    });
+
+    /* Pétalas */
+    function startPetals() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("petals");
+      const ctx = canvas.getContext("2d", { alpha: true });
+      if (!ctx) return;
+      const colors = ["rgba(176, 140, 214, 0.72)","rgba(212, 175, 55, 0.62)","rgba(232, 190, 214, 0.7)","rgba(124, 92, 191, 0.5)","rgba(244, 220, 150, 0.62)"];
+      let width = 0, height = 0;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const bits = [];
+      const spawn = (anywhere) => {
+        const kind = Math.random() < 0.62 ? 0 : 1;
+        return {
+          x: Math.random() * width,
+          y: anywhere ? Math.random() * height : -24 - Math.random() * 80,
+          s: kind === 0 ? 6 + Math.random() * 7 : 4.5 + Math.random() * 4.5,
+          vy: 0.32 + Math.random() * 0.62,
+          vx: -0.22 + Math.random() * 0.44,
+          rot: Math.random() * Math.PI * 2,
+          vr: -0.012 + Math.random() * 0.024,
+          kind,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      };
+      const resize = () => {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      const paint = (p) => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.kind === 0) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          const s = p.s;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.28);
+          ctx.bezierCurveTo(-s * 0.95, -s * 0.55, -s * 1.05, s * 0.45, 0, s * 1.12);
+          ctx.bezierCurveTo(s * 1.05, s * 0.45, s * 0.95, -s * 0.55, 0, s * 0.28);
+          ctx.fill();
+        }
+        ctx.restore();
+      };
+      resize();
+      const count = width < 720 ? 28 : 44;
+      for (let i = 0; i < count; i++) bits.push(spawn(true));
+      const frame = () => {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of bits) {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.y * 0.012) * 0.22;
+          p.rot += p.vr;
+          if (p.y > height + 28) Object.assign(p, spawn(false));
+          paint(p);
+        }
+        window.requestAnimationFrame(frame);
+      };
+      window.addEventListener("resize", resize);
+      window.requestAnimationFrame(frame);
+    }
+
+    /* Brilhos dourados ao soprar a vela */
+    function burstGold() {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const parts = [];
+      for (let i = 0; i < 48; i++) {
+        parts.push({
+          x: w / 2 + (Math.random() - 0.5) * 40,
+          y: h * 0.42,
+          vx: (Math.random() - 0.5) * 6,
+          vy: -2 - Math.random() * 5,
+          s: 2 + Math.random() * 3,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.01,
+          color: Math.random() > 0.3 ? "rgba(212,175,55," : "rgba(255,236,186,"
+        });
+      }
+      const step = () => {
+        ctx.clearRect(0, 0, w, h);
+        let alive = false;
+        for (const p of parts) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.12;
+          p.life -= p.decay;
+          ctx.beginPath();
+          ctx.fillStyle = p.color + Math.max(0, p.life).toFixed(2) + ")";
+          ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (alive) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, w, h);
+      };
+      requestAnimationFrame(step);
+    }
+
+    /* Confete ao resgatar vale */
+    function confettiBurst(el) {
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const colors = ["#d4af37", "#e8c96a", "#c4a0e8", "#ffffff", "#f3e2a2"];
+      const parts = [];
+      for (let i = 0; i < 36; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 2 + Math.random() * 5;
+        parts.push({
+          x: cx, y: cy,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 2,
+          s: 3 + Math.random() * 4,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.3,
+          life: 1,
+          decay: 0.014 + Math.random() * 0.01,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      const step = () => {
+        ctx.clearRect(0, 0, w, h);
+        let alive = false;
+        for (const p of parts) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.15;
+          p.rot += p.vr;
+          p.life -= p.decay;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+          ctx.restore();
+        }
+        if (alive) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, w, h);
+      };
+      requestAnimationFrame(step);
+    }
+  </script>
+</body>
+</html>
